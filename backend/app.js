@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 
 const stuffRoutes = require('./routes/stuff');
+const userRoutes = require('./routes/user');
 
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connexion à MongoDB réussie !'))
@@ -34,5 +35,6 @@ app.use((req, res, next) => {
 app.use(express.json());
 
 app.use('/api/books', stuffRoutes);
+app.use('/api/auth', userRoutes);
 
 module.exports = app;
