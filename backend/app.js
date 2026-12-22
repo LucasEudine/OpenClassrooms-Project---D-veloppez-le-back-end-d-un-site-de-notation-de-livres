@@ -1,6 +1,9 @@
 const express = require('express');
 const app = express();
 
+require('dotenv').config();
+const mongoose = require('mongoose');
+
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connexion à MongoDB réussie !'))
   .catch(error => console.error(
@@ -8,8 +11,6 @@ mongoose.connect(process.env.MONGODB_URI)
     error.message
   ));
 
-require('dotenv').config();
-const mongoose = require('mongoose');
 
 app.use((req, res) => {
    res.json({ message: 'Votre requête a bien été reçue !' }); 
