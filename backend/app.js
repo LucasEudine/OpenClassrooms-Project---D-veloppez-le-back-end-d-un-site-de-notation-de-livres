@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
 require('dotenv').config();
 
 const stuffRoutes = require('./routes/stuff');
@@ -13,6 +14,8 @@ mongoose.connect(process.env.MONGODB_URI)
   ));
  
 const app = express();
+
+app.use('/images', express.static(path.join(__dirname, 'images')));
 
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:3000');
